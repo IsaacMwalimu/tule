@@ -39,3 +39,8 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# Firebase CLI
+firebase-debug.log
+firestore-debug.log
+.firebaserc.local
