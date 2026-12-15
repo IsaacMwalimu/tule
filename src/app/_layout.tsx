@@ -56,7 +56,9 @@ export default function RootLayout() {
     <>
       <StatusBar style="dark" />
       <Stack key={lang} screenOptions={{ headerShown: false, contentStyle: { backgroundColor: COLORS.cream } }}>
-        <Stack.Protected guard={onboarded}>
+        {/* Name the redirects: without redirectTo the router falls back to the first open screen
+            alphabetically, which sent new visitors to "account" instead of "onboarding". */}
+        <Stack.Protected guard={onboarded} redirectTo="/onboarding">
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="results" />
           <Stack.Screen name="meal/[id]" />
@@ -67,7 +69,7 @@ export default function RootLayout() {
           <Stack.Screen name="recipe" />
           <Stack.Screen name="about" />
         </Stack.Protected>
-        <Stack.Protected guard={!onboarded}>
+        <Stack.Protected guard={!onboarded} redirectTo="/">
           <Stack.Screen name="onboarding" />
         </Stack.Protected>
         {/* Open before and after onboarding, so a new phone can sign in and restore. */}
